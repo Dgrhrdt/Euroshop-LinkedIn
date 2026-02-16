@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuroShop LinkedIn Post</title>
+
+<style>
+body {
+  font-family: system-ui;
+  background: #007ac9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.text {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.copy-btn {
+  background: #f2f2f2;
+}
+
+.linkedin-btn {
+  background: #0077b5;
+  color: white;
+  margin-left: 10px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="copySource" class="text">
+Currently at EuroShop and taking in the incredible energy across the halls.
+
+Stopped by the SATO Europe booth under the motto #printandsmile – great to see how even small interactions create memorable moments at large trade shows.
+
+Looking forward to more inspiring conversations today.
+
+#EuroShop #satoeurope #printandsmile
+</div>
+
+<button class="copy-btn" id="copyBtn">📋 Copy</button>
+<button class="linkedin-btn" id="linkedinBtn">To LinkedIn</button>
+
+</div>
+
+<script>
+const btn = document.getElementById("copyBtn");
+const source = document.getElementById("copySource");
+
+btn.addEventListener("click", async function () {
+  const text = source.innerText;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    btn.innerText = "✓ Copied!";
+    setTimeout(() => btn.innerText = "📋 Copy", 2000);
+
+  } catch {
+    alert("Copy not supported in this environment.");
+  }
+});
+
+document.getElementById("linkedinBtn").addEventListener("click", function () {
+  const text = document.getElementById("copySource").innerText;
+  const shareUrl = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(text);
+  window.open(shareUrl, "_blank");
+});
+</script>
+
+</body>
+</html>
